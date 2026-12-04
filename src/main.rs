@@ -1,11 +1,11 @@
 pub mod advent;
-
+use std::time::Instant;
 use advent::common::{split_input_as_array, convert_to_int, read_to_string};
 
 use crate::advent::common::get_char_indices;
 fn main() {
     // Day 1
-    day_3();
+    day_4();
 }
 fn day_1 () {
     let input: Vec<String> = split_input_as_array("src/input/day1.txt");
@@ -23,6 +23,22 @@ fn day_2 () {
 fn day_3 () {
     let (input, width) = get_char_indices("src/input/day3.txt", '#');
 
-    let result: i32 = advent::day3::run_pt2(&input, width, 1);
+    let result: i32 = advent::day3::run(&input, width, 1);
     println!("Result: {}", result);
+}
+fn day_4() {
+    let input: Vec<String> = split_input_as_array("src/input/day4.txt");
+
+    let start = Instant::now();
+    let part1 = advent::day4::run(&input, 1);
+    let elapsed = start.elapsed();
+
+    let start2 = Instant::now();
+    let part2: usize = advent::day4::run(&vec![input.join("")], 2);
+    let elapsed2 = start2.elapsed();
+
+    println!("Part 1: {}", part1);
+    println!("Part 2: {}", part2);
+    println!("\nPart 1 time taken: {:?}", elapsed);
+    println!("Part 2 time taken: {:?}", elapsed2);
 }

@@ -1,4 +1,6 @@
-pub mod daily;
+pub mod day1;
+pub mod day2;
+pub mod day3;
 
 pub mod common {
     pub fn split_input_as_array(filepath: &str) -> Vec<String> {
@@ -9,8 +11,15 @@ pub mod common {
         input.iter().map(|s| s.parse::<i32>().unwrap()).collect()
     }
     pub fn read_to_string(filepath: &str) -> String {
-        let input = std::fs::read_to_string(filepath).expect("Failed to read input file");
+        let input: String = std::fs::read_to_string(filepath).expect("Failed to read input file");
         input
+    }
+    pub fn get_char_indices(filepath: &str, match_char: char) -> (Vec<usize>, usize) {
+        let input: String = std::fs::read_to_string(filepath).expect("Failed to read input file");
+        let width = input.lines().count();
+        let chars: Vec<char> = input.chars().filter(|c|!c.is_whitespace()).collect();
+        let indices: Vec<usize> = chars.iter().enumerate().filter_map(|(i, c)| c.eq(&match_char).then_some(i)).collect();
+        (indices, width)
     }
 }
 

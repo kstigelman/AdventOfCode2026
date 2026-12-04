@@ -23,6 +23,6 @@ fn day_2 () {
 fn day_3 () {
     let (input, width) = get_char_indices("src/input/day3.txt", '#');
 
-    let result: i32 = advent::day3::run_pt2(&input, width);
+    let result: i32 = advent::day3::run_pt2(&input, width, 1);
     println!("Result: {}", result);
 }

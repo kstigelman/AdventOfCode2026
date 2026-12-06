@@ -1,5 +1,4 @@
-use std::{collections::HashSet, hash::Hash};
-
+use std::{collections::HashSet};
 
 #[derive(Debug)]
 pub enum Ops {
@@ -11,22 +10,22 @@ pub enum Ops {
     Bksp,
 }
 
-fn press_button(value: &usize, operation: &Ops) -> usize {
+fn press_button(value: usize, operation: &Ops) -> usize {
     match operation {
-        Ops::Append(A) => {
+        Ops::Append(a) => {
             let mut exponent = 10;
-            let mut res = *value;
-            while A % exponent != *A {
+            
+            while a % exponent != *a {
                 exponent *= 10;
             }
             
-            (value * exponent) + A
+            (value * exponent) + a
         },
-        Ops::Multiply(A) => value * A,
-        Ops::Divide(A) => value / A,
-        Ops::Replace(A, B) => {
+        Ops::Multiply(a) => value * a,
+        Ops::Divide(a) => value / a,
+        Ops::Replace(a, b) => {
             let value_str: String = format!("{value}");
-            let modified = value_str.replace(&A.to_string(), &B.to_string());
+            let modified = value_str.replace(&a.to_string(), &b.to_string());
 
             modified.parse().unwrap()
         },
@@ -49,15 +48,13 @@ pub fn run(input: &Vec<String>, part: usize) -> usize {
     let mut number_set: HashSet<usize> = HashSet::new();
 
     if part == 1 {
-        let mut result = 0;
-
         for op1 in &start_ops { 
             for op2 in &operations {
                 for op3 in &operations {
                     let mut result = 0;
-                    result = press_button(&result, op1);
-                    result = press_button(&result, op2);
-                    result = press_button(&result, op3);
+                    result = press_button(result, op1);
+                    result = press_button(result, op2);
+                    result = press_button(result, op3);
                     
                     number_set.insert(result);
                 }
@@ -67,10 +64,10 @@ pub fn run(input: &Vec<String>, part: usize) -> usize {
     else {
         for op in start_ops {
             let mut result = 0;
-            result = press_button(&result, &op);
+            result = press_button(result, &op);
             
             // Recursively expand & append operations
-            get_operations(&result, &operations, &mut number_set);
+            get_operations(result, &operations, &mut number_set);
         }    
     }
     number_set.iter().sum()
@@ -82,8 +79,6 @@ pub fn parse_operations(input: &Vec<String>) -> Vec<Ops> {
     let delimiters = ["*", "/", "->", "oct", "bksp", ""];
 
     for s in input {
-        let prev_len = ops.len();
-        
         for d in delimiters {
             let split: Vec<&str> = s.split(d).collect();
             
@@ -91,7 +86,6 @@ pub fn parse_operations(input: &Vec<String>) -> Vec<Ops> {
                 continue;
             }
             
-
             match d {
                 "*" => ops.push(Ops::Multiply(split[1].parse().unwrap())),
                 "/" => ops.push(Ops::Divide(split[1].parse().unwrap())),
@@ -113,17 +107,17 @@ fn remove_brackets (input: &Vec<String>) -> Vec<String>{
     parsed_input
 }
 
-pub fn get_operations (value: &usize, operations: &Vec<Ops>, set: &mut HashSet<usize>) {
-    let result = *value;
+pub fn get_operations (value: usize, operations: &Vec<Ops>, set: &mut HashSet<usize>) {
+    let result = value;
 
     for op in operations {
-        let next_result = press_button(&result, &op);
-        
+        let next_result = press_button(result, &op);
+
         if set.contains(&next_result) || next_result > 9999 || next_result == 0 {
             continue;
         }
     
         set.insert(next_result);
-        get_operations(&next_result, operations, set);
+        get_operations(next_result, operations, set);
     }
 }

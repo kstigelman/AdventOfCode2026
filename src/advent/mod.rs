@@ -2,6 +2,7 @@ pub mod day1;
 pub mod day2;
 pub mod day3;
 pub mod day4;
+pub mod day5;
 
 pub mod common {
     pub fn split_input_as_array(filepath: &str) -> Vec<String> {
@@ -22,5 +23,6 @@ pub mod common {
         let indices: Vec<usize> = chars.iter().enumerate().filter_map(|(i, c)| c.eq(&match_char).then_some(i)).collect();
         (indices, width)
     }
+    
 }
 

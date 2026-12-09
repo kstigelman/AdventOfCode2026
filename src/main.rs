@@ -4,8 +4,10 @@ use advent::common::{split_input_as_array, convert_to_int, read_to_string};
 
 use crate::advent::common::get_char_indices;
 fn main() {
-    // Day 1
-    day_5();
+    //day_5();
+
+    day_7();
+
 }
 fn day_1 () {
     let input: Vec<String> = split_input_as_array("src/input/day1.txt");
@@ -49,4 +51,12 @@ fn day_5() {
     let part2 = advent::day5::run(&input, 2);
     println!("Part 1: {}", part1);
     println!("Part 2: {}", part2);
+}
+fn day_6() {
+    let input: Vec<String> = split_input_as_array("src/input/day6.txt");
+    let part1 = advent::day6::run(input, 1);
+}
+fn day_7() {
+    let input: Vec<String> = split_input_as_array("src/input/day7.txt");
+    let part1 = advent::day7::run(&input, 1);
 }

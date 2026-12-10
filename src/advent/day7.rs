@@ -142,7 +142,7 @@ pub fn run(input: &Vec<String>, part: usize) {
                 if id2_node.location.is_none() {
                     continue;
                 }
-                final_position = find_midpoint( parse_coordinate(loc1).unwrap(), id2_node.location.unwrap());
+                final_position = find_midpoint(parse_coordinate(loc1).unwrap(), id2_node.location.unwrap());
             } else {
                 final_position = find_midpoint(parse_coordinate(loc1).unwrap(), parse_coordinate(loc2).unwrap());
             }

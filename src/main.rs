@@ -6,7 +6,7 @@ use crate::advent::common::get_char_indices;
 fn main() {
     //day_5();
 
-    day_8();
+    day_9();
 
 }
 fn day_1 () {
@@ -63,4 +63,8 @@ fn day_7() {
 fn day_8() {
     let input: Vec<String> = split_input_as_array("src/input/day8.txt");
     let part1 = advent::day8::run2(&input, 2);
+}
+fn day_9() {
+    let input: Vec<String> = split_input_as_array("src/input/day9.txt");
+    advent::day9::run(&input);
 }

@@ -6,6 +6,9 @@ pub mod day5;
 pub mod day6;
 pub mod day7;
 pub mod day8;
+pub mod day9;
+
+use std::ops::Add;
 
 pub mod common {
     pub fn split_input_as_array(filepath: &str) -> Vec<String> {
@@ -26,6 +29,31 @@ pub mod common {
         let indices: Vec<usize> = chars.iter().enumerate().filter_map(|(i, c)| c.eq(&match_char).then_some(i)).collect();
         (indices, width)
     }
+    pub fn convert_to_char_arr(input: &Vec<String>) -> Vec<char> {
+        input.iter().flat_map(|s| s.chars()).collect()
+    }
     
 }
 
+#[derive(Debug, Clone, Copy, PartialEq)]
+struct Coordinate<T> {
+    x: T,
+    y: T,
+}
+
+impl<T> Coordinate<T> {
+    fn new(x: T, y: T) -> Self {
+        Self { x, y }
+    }
+}
+
+impl Add for Coordinate<usize> {
+    type Output = Self;
+
+    fn add (self, other: Self) -> Self::Output {
+        Self {
+            x: self.x + other.x,
+            y: self.y + other.y,
+        }
+    }
+}

@@ -1,15 +1,16 @@
 use std::{collections::{HashMap, HashSet}, fmt};
+use crate::advent::Coordinate;
 
-
+/*
 #[derive(Debug, Clone, Copy)]
 struct Coordinate {
     x: i32,
     y: i32,
-}
+}*/
 #[derive(Debug, Clone)]
 struct Node {
     id: String,
-    location: Option<Coordinate>,
+    location: Option<Coordinate<i32>>,
 }
 
 
@@ -119,7 +120,7 @@ pub fn run(input: &Vec<String>, part: usize) {
             let loc1 = &values[3];
             let loc2 = &values[5];
 
-            let mut final_position: Coordinate;
+            let mut final_position: Coordinate<i32>;
 
             if is_identifier(loc1) {
                 let id1_node: &Node = get_node_with_id(&node_stack, loc1.clone()).unwrap();
@@ -165,13 +166,13 @@ pub fn run(input: &Vec<String>, part: usize) {
     
 }
 
-fn find_midpoint (loc1: Coordinate, loc2: Coordinate) -> Coordinate {
+fn find_midpoint (loc1: Coordinate<i32>, loc2: Coordinate<i32>) -> Coordinate<i32> {
     Coordinate{
         x: (loc2.x + loc1.x) / 2,
         y: (loc2.y + loc1.y) / 2,
     }
 }
-fn add (loc1: Coordinate, loc2: Coordinate) -> Coordinate {
+fn add (loc1: Coordinate<i32>, loc2: Coordinate<i32>) -> Coordinate<i32> {
     Coordinate { 
         x: loc1.x + loc2.x, 
         y: loc1.y + loc2.y,
@@ -231,7 +232,7 @@ pub fn get_all_references_ids (input: &Vec<String>) -> HashSet<String> {
 fn is_identifier(value: &str) -> bool {
     parse_coordinate(value).is_none()
 }
-fn parse_coordinate(coord_str: &str) -> Option<Coordinate> {
+fn parse_coordinate(coord_str: &str) -> Option<Coordinate<i32>> {
     let pair: Vec<&str> = coord_str.split(",").collect();
     
     if pair.len() == 1 {

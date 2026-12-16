@@ -2,6 +2,7 @@ use std::collections::HashMap;
 use std::collections::HashSet;
 use petgraph::graph::UnGraph;
 use petgraph::prelude::*;
+use nalgebra::Vector3;
 
 pub fn run (input: Vec<String>, part: usize) {
     let connections: HashMap<u32, HashSet<u32>> = input.iter().map(|s: &String| {
@@ -82,6 +83,7 @@ fn get_weight (graph: &Graph<i32, (), Undirected>, idx: NodeIndex, consumed_node
 }
 
 //TODO: Functions for part 2
+
 fn flip_x (sorted_list: &Vec<NodeIndex>) {
     
 }
